@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suave B12 Protocol 💛</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Share Tech Mono', monospace;
+        background: radial-gradient(circle at top, #1b1b2f, #0f0f1a 70%);
+        color: #fff8dc;
+        overflow-x: hidden;
+    }
+
+    /* Fondo con fórmulas sutiles */
+    body::before {
+        content: "π   E=mc²   Σ   42   ♥   B12   ☕   ⚛   ♫";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        font-size: 40px;
+        opacity: 0.05;
+        line-height: 120px;
+        text-align: center;
+        animation: drift 40s linear infinite;
+        pointer-events: none;
+    }
+
+    @keyframes drift {
+        from { transform: translateY(0); }
+        to { transform: translateY(-200px); }
+    }
+
+    header {
+        text-align: center;
+        padding: 30px 20px;
+        border-bottom: 1px solid #ffd70055;
+    }
+
+    header h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.4em;
+        letter-spacing: 3px;
+        margin: 0;
+        color: #ffd700;
+    }
+
+    header p {
+        opacity: 0.8;
+        margin-top: 8px;
+    }
+
+    .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 65vh;
+        flex-direction: column;
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    .audio-card {
+        background: rgba(0, 0, 0, 0.6);
+        padding: 45px;
+        border-radius: 20px;
+        border: 2px solid #ffd700;
+        box-shadow: 0 0 30px #ffd70066;
+        backdrop-filter: blur(8px);
+        animation: float 4s ease-in-out infinite;
+    }
+
+    .audio-card h2 {
+        font-family: 'Orbitron', sans-serif;
+        margin-bottom: 15px;
+        font-size: 1.4em;
+        color: #ffd700;
+    }
+
+    .message {
+        margin-top: 15px;
+        font-size: 0.95em;
+        opacity: 0.9;
+    }
+
+    audio {
+        width: 300px;
+        margin-top: 10px;
+    }
+
+    .characters {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.char {
+    position: relative;
+    text-align: center;
+}
+
+.char span {
+    font-size: 28px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.char span:hover {
+    transform: scale(1.3);
+}
+
+.tooltip {
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    background: rgba(0,0,0,0.85);
+    color: #ffd700;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.8em;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+    border: 1px solid #ffd70055;
+    box-shadow: 0 0 10px #ffd70044;
+}
+
+.tooltip.active {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+    footer {
+        text-align: center;
+        padding: 15px;
+        font-size: 0.8em;
+        opacity: 0.6;
+        border-top: 1px solid #ffd70044;
+    }
+
+    @keyframes float {
+        0%,100% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>APARTMENT 4A 💛</h1>
+    <p>Recordatorio científico nivel Nobel</p>
+</header>
+
+<div class="container">
+    <div class="audio-card">
+        <h2>🎵 Suave B12 Protocol</h2>
+        <audio controls>
+            <source src="suave_b12.m4a" type="audio/mp4">
+            Tu navegador no soporta audio.
+        </audio>
+        <div class="message">
+            Hey... antes de que continúe el experimento del día,  
+            recuerde tomar su vitamina B12 🧡  
+            (La ciencia lo aprueba. Yo también.)
+        </div>
+    </div>
+<h5>Presione los emojis y verá una sorpresa</h5>
+    <div class="characters">
+    <div class="char">
+        <span onclick="toggleTip(this)">🧠</span>
+        <div class="tooltip">Sheldon Cooper</div>
+    </div>
+
+    <div class="char">
+        <span onclick="toggleTip(this)">👓</span>
+        <div class="tooltip">Leonard Hofstadter</div>
+    </div>
+
+    <div class="char">
+        <span onclick="toggleTip(this)">🍷</span>
+        <div class="tooltip">Penny</div>
+    </div>
+
+    <div class="char">
+        <span onclick="toggleTip(this)">🚀</span>
+        <div class="tooltip">Howard Wolowitz</div>
+    </div>
+
+    <div class="char">
+        <span onclick="toggleTip(this)">🌌</span>
+        <div class="tooltip">Raj Koothrappali</div>
+    </div>
+</div>
+</div>
+
+<footer>
+    Soft Kitty evolucionó... ahora es Suave B12 ✨
+</footer>
+
+<script>
+function toggleTip(element) {
+    const tooltip = element.nextElementSibling;
+
+    // cerrar otros tooltips abiertos
+    document.querySelectorAll('.tooltip').forEach(t => {
+        if (t !== tooltip) t.classList.remove('active');
+    });
+
+    tooltip.classList.toggle('active');
+}
+</script>
+</body>
+</html>
